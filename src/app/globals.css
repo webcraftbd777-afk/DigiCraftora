@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-ink text-slate-200 antialiased;
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif;
+  background-image:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(139,92,246,.18), transparent 60%),
+    radial-gradient(50rem 28rem at -10% 10%, rgba(34,211,238,.12), transparent 60%);
+  background-attachment: fixed;
+}
+:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply bg-brand text-white shadow-glow hover:brightness-110; }
+  .btn-ghost { @apply border border-white/15 bg-white/5 text-slate-100 hover:bg-white/10; }
+  .btn-danger { @apply border border-red-400/40 bg-red-500/10 text-red-200 hover:bg-red-500/20; }
+  .card { @apply rounded-2xl border border-white/10 bg-white/[.04] p-6 backdrop-blur; }
+  .field { @apply w-full rounded-xl border border-white/15 bg-deep/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan focus:outline-none; }
+  .field[aria-invalid="true"] { @apply border-red-400; }
+  .label { @apply mb-1.5 block text-sm font-medium text-slate-200; }
+  .err { @apply mt-1 text-xs text-red-300; }
+  .grad-text { @apply bg-brand bg-clip-text text-transparent; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-5; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

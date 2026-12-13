@@ -1,0 +1,18 @@
+# Dependencies and generated build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+.vercel/
+
+# Local environment files and secrets; keep the safe template tracked
+.env*
+!.env.example
+
+# Generated TypeScript and package-manager logs
+next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
